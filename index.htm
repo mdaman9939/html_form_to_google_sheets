@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enquiry Form</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f9fafb;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px 20px;
+      }
+
+      form {
+        background: #fff;
+        padding: 30px 35px;
+        border-radius: 10px;
+        max-width: 480px;
+        width: 100%;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        margin-bottom: 25px;
+        color: #333;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #555;
+        font-size: 0.95rem;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px 15px;
+        font-size: 1rem;
+        border: 1.8px solid #ccc;
+        border-radius: 7px;
+        background: #fefefe;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        resize: vertical;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 6px rgba(0, 123, 255, 0.4);
+        outline: none;
+      }
+
+      textarea {
+        min-height: 120px;
+      }
+
+      button {
+        margin-top: 20px;
+        background: #007bff;
+        color: white;
+        font-weight: 700;
+        padding: 14px;
+        width: 100%;
+        border: none;
+        border-radius: 7px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+      button:hover {
+        background: #0056b3;
+      }
+
+      .success-message {
+        margin-top: 20px;
+        padding: 12px;
+        border-radius: 6px;
+        background: #e6ffed;
+        color: #256029;
+        font-weight: 600;
+        text-align: center;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="enquiryForm">
+      <h2>Contact Us</h2>
+
+      <label for="name">Name:</label>
+      <input
+        type="text"
+        id="name"
+        name="data[Name]"
+        placeholder="Your full name"
+        required
+        autocomplete="name"
+      />
+
+      <label for="email">Email:</label>
+      <input
+        type="email"
+        id="email"
+        name="data[Email]"
+        placeholder="your.email@example.com"
+        required
+        autocomplete="email"
+      />
+
+      <label for="message">Message:</label>
+      <textarea
+        id="message"
+        name="data[Message]"
+        placeholder="Write your message here..."
+        rows="5"
+        required
+      ></textarea>
+
+      <button type="submit">Submit</button>
+      <div class="success-message" id="successMessage">
+        ✅ Your message has been sent successfully!
+      </div>
+    </form>
+
+    <script>
+      const form = document.getElementById("enquiryForm");
+      const successMessage = document.getElementById("successMessage");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+
+        fetch("https://sheetdb.io/api/v1/zc3ow2ghkgzgs", {
+          method: "POST",
+          body: formData,
+        })
+          .then((response) => {
+            if (response.ok) {
+              form.reset();
+              successMessage.style.display = "block";
+            } else {
+              alert("Something went wrong. Please try again.");
+            }
+          })
+          .catch(() => {
+            alert("Error submitting form. Please check your connection.");
+          });
+      });
+    </script>
+  </body>
+</html>
